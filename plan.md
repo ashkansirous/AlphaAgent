@@ -27,39 +27,41 @@ AlphaAgent is a portfolio piece bridging enterprise architecture and Series A/B 
 ## Changes
 
 > Slices 1–8 are built and verified locally (Docker Compose Postgres + pgvector, Pub/Sub emulator, mock broker; Vertex called directly). Each slice is end-to-end and independently shippable. Slice 0 is the named infrastructure exception (pure scaffolding, no user-visible surface yet).
+>
+> **GitHub:** projected to issues #1–31 (10 stories + 21 sub-issue tasks) on the [AlphaAgent project board](https://github.com/users/ashkansirous/projects/1).
 
-- [ ] **Slice 0 — Scaffold skeleton (infra exception).** Run the scaffolding skills in order; expand `/backend` into the six-project solution (Decision 15); root README/CLAUDE.md/AGENTS.md/.gitignore + root `docker-compose.yml` (Postgres+pgvector, Pub/Sub emulator). *Verify:* `dotnet build`; `docker compose up` boots; `/health` responds; frontend dev server hits `/health`.
-- [ ] **Slice 1 — Auth + Portfolio + Treemap (mock prices).**
+- [ ] **Slice 0 — Scaffold skeleton (infra exception).** _(#1 · tasks #11–14)_ Run the scaffolding skills in order; expand `/backend` into the six-project solution (Decision 15); root README/CLAUDE.md/AGENTS.md/.gitignore + root `docker-compose.yml` (Postgres+pgvector, Pub/Sub emulator). *Verify:* `dotnet build`; `docker compose up` boots; `/health` responds; frontend dev server hits `/health`.
+- [ ] **Slice 1 — Auth + Portfolio + Treemap (mock prices).** _(#2 · tasks #15–16)_
   - [ ] BE: `User/Portfolio/Holding/StrategyConfig` entities + EF migration; Google OIDC + session cookie; Portfolio/Holding CRUD; seeded/mock price provider.
   - [ ] FE: Google login; portfolio builder (pick tickers, strategy, starting cash); Nivo treemap sized by holding value.
   - [ ] *Verify:* log in → CRUD holdings → tiles resize; `WebApplicationFactory` auth test.
-- [ ] **Slice 2 — Global watchlist sync via events.**
+- [ ] **Slice 2 — Global watchlist sync via events.** _(#3 · task #17)_
   - [ ] BE: publish `share-added`/`share-removed` on CRUD; Worker + `WatchlistSyncHandler`; `GlobalWatchlistEntry` + `Company`; newly-active → `KeywordDerivationAgent` stub.
   - [ ] *Verify:* two users track MSFT → TrackerCount=2; both remove → inactive (Pub/Sub emulator integration test).
-- [ ] **Slice 3 — Live prices + SignalR + Recharts.**
+- [ ] **Slice 3 — Live prices + SignalR + Recharts.** _(#4 · tasks #18–19)_
   - [ ] BE: Trading212 demo prices (or seeded ticks) → `PriceTick`; `PriceHub`; PnL endpoint with range params.
   - [ ] FE: SignalR client updates treemap live; Recharts range-selector PnL/asset chart (1h…5y).
   - [ ] *Verify:* tick pushes to UI; range buttons re-query.
-- [ ] **Slice 4 — Deterministic fundamentals gate.**
+- [ ] **Slice 4 — Deterministic fundamentals gate.** _(#5 · task #20)_
   - [ ] BE: `FmpClient` + `Domain/Fundamentals` ratios + gate; per-ticker pass/block endpoint; tile badge.
   - [ ] *Verify (PRD):* mocked bad debt-to-equity payload → gate blocks (`Domain.Tests`).
-- [ ] **Slice 5 — News ingestion + tier-1/2 funnel + keyword derivation.**
+- [ ] **Slice 5 — News ingestion + tier-1/2 funnel + keyword derivation.** _(#6 · tasks #21–22)_
   - [ ] BE: `INewsSource` pollers (EDGAR/Finnhub/GDELT); Scheduler → `news-poll-tick`; `NewsItem` + pgvector migration; tier-1 `KeywordGate`; `KeywordDerivationAgent` + tier-2 `EmbeddingClassifier` (Vertex embeddings).
   - [ ] FE: per-ticker news feed with funnel-stage labels.
   - [ ] *Verify:* noise dropped at tier-1; relevant headline scores high at tier-2; dedupe by SourceUid.
-- [ ] **Slice 6 — Agentic catalyst eval + paper trades.**
+- [ ] **Slice 6 — Agentic catalyst eval + paper trades.** _(#7 · tasks #23–24)_
   - [ ] BE: tier-3 `BorderlineClassifierAgent` (Flash-Lite) + `CatalystReasoningAgent` (Pro) via Agent Framework with context caching; `catalyst-detected` → `TradeDecisionHandler` → `OverreactionEvaluator` + `PositionSizer` per strategy → `IBrokerClient` (mock local / Trading212 demo cloud) → `trade-executed` → SignalR.
   - [ ] FE: trade toasts + per-trade reasoning panel.
   - [ ] *Verify:* catalyst + passing fundamentals → sized paper order; bad-fundamentals path never reaches the agent.
-- [ ] **Slice 7 — RAG chat ("why did X move on day Y").**
+- [ ] **Slice 7 — RAG chat ("why did X move on day Y").** _(#8 · tasks #25–26)_
   - [ ] BE: `RagSynthesisAgent`/`ChatAgent` (Pro) retrieving `NewsItem.Embedding` by cosine, scoped to ticker+date; grounded-answer enforcement.
   - [ ] FE: chat interface.
   - [ ] *Verify (PRD):* inject historical known-drop news, query that date → correct catalyst, no hallucinated outside facts (`Agents.Tests`).
-- [ ] **Slice 8 — Telemetry + dashboard.**
+- [ ] **Slice 8 — Telemetry + dashboard.** _(#9 · tasks #27–28)_
   - [ ] BE: OpenTelemetry across every model call → `TelemetryRecord` + Cloud Monitoring/Trace; token-cost/latency/hallucination capture.
   - [ ] FE: dashboard page — two-week PnL, total token cost, decision latency, per-trade reasoning log.
   - [ ] *Verify:* dashboard renders metrics + reasoning.
-- [ ] **Slice 9 — GCP provisioning + CI/CD + 2-week autonomous run.**
+- [ ] **Slice 9 — GCP provisioning + CI/CD + 2-week autonomous run.** _(#10 · tasks #29–31)_
   - [ ] `terraform apply` all modules (`network`, `cloud-sql`, `cloud-run-api`, `cloud-run-worker`, `pubsub`, `cloud-scheduler`, `secret-manager`, `static-site`, `monitoring`, `ci-oidc`).
   - [ ] `scaffold-github-actions` OIDC pipelines; deploy API + Worker + static site; swap mock broker → Trading212 demo.
   - [ ] Set 5–10 tickers; run autonomously 2 weeks.
