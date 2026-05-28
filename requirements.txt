@@ -1,0 +1,28 @@
+### Project PRD: AlphaAgent 
+
+**1. The Goal**
+To build a portfolio piece that clearly bridges the gap between enterprise architecture and modern Series A/B FinTech demands. The project must prove competence in cloud-native Python/TypeScript environments, multi-agent orchestration, MLOps evaluation, and integrating unstructured data with deterministic mathematical logic.
+
+**2. Project Description**
+AlphaAgent is an event-driven, multi-agent trading and analysis service. It monitors a strict, user-defined watchlist of tech equities (targeting giants like Microsoft and Nvidia) for real-time corporate filings and news. The system uses a deterministic math engine to evaluate the company's balance sheet fundamentals, preventing the AI from acting on poor-quality assets. If fundamentals pass, an agentic workflow evaluates the news catalyst, calculates market overreaction (momentum/mean-reversion), and executes paper trades. A secondary RAG-powered chat interface allows users to query the system to explain specific daily stock movements based on the ingested data.
+
+**3. Requirements (What to Learn & Prove)**
+* **Learn:** * Multi-agent orchestration frameworks (e.g., LangGraph for Python or Mastra for TypeScript).
+    * Vector database implementation and RAG context engineering.
+    * Basic financial modeling (calculating core balance sheet ratios and standard deviation for price spikes).
+* **Prove:**
+    * **Cost & Pipeline Architecture:** The ability to build cost-saving webhook filters that drop irrelevant data before invoking expensive LLM tokens.
+    * **Deterministic vs. Probabilistic Logic:** Leveraging a high mathematical IQ to build hard-coded fundamental filters that govern and constrain the AI agents.
+    * **Evaluation & Telemetry (MLOps):** Designing an evaluation framework that tracks token costs, processing latency, and hallucination rates in a production-like dashboard.
+    * **API Integration:** Securely connecting and managing third-party execution via a brokerage API.
+
+**4. Data Sources**
+* **Real-Time Catalysts:** SEC EDGAR public database (Form 8-K, 10-Q) and free-tier financial news APIs (e.g., Finnhub).
+* **Fundamental Math:** Financial Modeling Prep API (Free Tier) for quarterly balance sheet data.
+* **Execution & Pricing:** Trading212 Demo API for real-time paper trading and historical price ticks.
+
+**5. Trial and Testing Strategy**
+* **Unit Testing the Math:** Feed the system mocked API payloads of companies with terrible debt-to-equity ratios to ensure the deterministic engine successfully blocks the AI from evaluating the trade.
+* **Evaluating the RAG:** Inject historical news of a known stock drop into the vector database. Query the system on that specific date to verify it accurately summarizes the correct catalyst without hallucinating outside information.
+* **End-to-End Paper Run:** Deploy the infrastructure to a cloud provider (GCP or AWS). Set the watchlist to 5-10 specific tickers and let the system run autonomously in the Trading212 paper environment for two weeks. 
+* **The Output:** The final deliverable is not just the code, but a telemetry dashboard displaying the two-week PnL, total token cost, decision latency, and a log of the AI's reasoning for each executed trade.
