@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/*.user
+**/TestResults/
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+README.md
