@@ -1,0 +1,36 @@
+# Local dev for the whole AlphaAgent stack. Run `docker compose up`.
+# No top-level `version:` key — the current Compose spec dropped it.
+#
+# Component scaffolds add their own services:
+#   scaffold-csharp-api -> backend (build: ./backend) + worker (build: ./backend)
+#   scaffold-react-app  -> frontend (node:lts-alpine dev container, bind mount, no Dockerfile)
+#
+# Infra services below are needed for local-first development (slices 1-8):
+#   postgres         -> Postgres + pgvector (relational data + RAG embeddings)
+#   pubsub-emulator  -> GCP Pub/Sub emulator (domain events)
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: alphaagent
+      POSTGRES_PASSWORD: alphaagent
+      POSTGRES_DB: alphaagent
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alphaagent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pubsub-emulator:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: ["gcloud", "beta", "emulators", "pubsub", "start", "--host-port=0.0.0.0:8085"]
+    ports:
+      - "8085:8085"
+
+volumes:
+  pgdata:
