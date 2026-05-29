@@ -43,5 +43,16 @@ services:
     ports:
       - "8085:8085"
 
+  # Frontend ships as a static bundle in prod (no Dockerfile); this is a
+  # dev-only container running the Vite dev server with a bind mount.
+  frontend:
+    image: node:lts-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm run dev -- --host"
+    ports:
+      - "5173:5173"
+
 volumes:
   pgdata:
