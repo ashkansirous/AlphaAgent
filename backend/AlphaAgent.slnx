@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AlphaAgent.Agents/AlphaAgent.Agents.csproj" />
+    <Project Path="src/AlphaAgent.Api/AlphaAgent.Api.csproj" />
+    <Project Path="src/AlphaAgent.Contracts/AlphaAgent.Contracts.csproj" />
+    <Project Path="src/AlphaAgent.Domain/AlphaAgent.Domain.csproj" />
+    <Project Path="src/AlphaAgent.Infrastructure/AlphaAgent.Infrastructure.csproj" />
+    <Project Path="src/AlphaAgent.Worker/AlphaAgent.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AlphaAgent.Agents.Tests/AlphaAgent.Agents.Tests.csproj" />
+    <Project Path="tests/AlphaAgent.Api.Tests/AlphaAgent.Api.Tests.csproj" />
+    <Project Path="tests/AlphaAgent.Domain.Tests/AlphaAgent.Domain.Tests.csproj" />
+    <Project Path="tests/AlphaAgent.Infrastructure.Tests/AlphaAgent.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

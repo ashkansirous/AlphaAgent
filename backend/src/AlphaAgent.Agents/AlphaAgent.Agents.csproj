@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AlphaAgent.Domain\AlphaAgent.Domain.csproj" />
+    <ProjectReference Include="..\AlphaAgent.Contracts\AlphaAgent.Contracts.csproj" />
+    <ProjectReference Include="..\AlphaAgent.Infrastructure\AlphaAgent.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
