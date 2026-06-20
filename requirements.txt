@@ -1,7 +1,7 @@
 ### Project PRD: AlphaAgent 
 
 **1. The Goal**
-To build a portfolio piece that clearly bridges the gap between enterprise architecture and modern Series A/B FinTech demands. The project must prove competence in cloud-native Python/TypeScript environments, multi-agent orchestration, MLOps evaluation, and integrating unstructured data with deterministic mathematical logic.
+To build a portfolio piece that clearly bridges the gap between enterprise architecture and modern Series A/B FinTech demands. The project must prove competence in cloud-native C#/TypeScript environments, multi-agent orchestration, MLOps evaluation, and integrating unstructured data with deterministic mathematical logic.
 
 **2. Project Description**
 AlphaAgent is an event-driven, multi-agent trading and analysis service. It monitors a strict, user-defined watchlist of tech equities (targeting giants like Microsoft and Nvidia) for real-time corporate filings and news. The system uses a deterministic math engine to evaluate the company's balance sheet fundamentals, preventing the AI from acting on poor-quality assets. If fundamentals pass, an agentic workflow evaluates the news catalyst, calculates market overreaction (momentum/mean-reversion), and executes paper trades. A secondary RAG-powered chat interface allows users to query the system to explain specific daily stock movements based on the ingested data.
