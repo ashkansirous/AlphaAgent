@@ -11,6 +11,7 @@ internal sealed class HoldingConfiguration : IEntityTypeConfiguration<Holding>
     {
         builder.ToTable("holdings");
         builder.HasKey(h => h.Id);
+        builder.Property(h => h.Id).ValueGeneratedNever();
         builder.Ignore(h => h.DomainEvents);
 
         builder.Property(h => h.Ticker)

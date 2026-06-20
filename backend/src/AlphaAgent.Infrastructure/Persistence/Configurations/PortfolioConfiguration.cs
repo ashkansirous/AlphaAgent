@@ -1,5 +1,4 @@
 using AlphaAgent.Domain.Portfolios;
-using AlphaAgent.Domain.Trading;
 using AlphaAgent.Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -13,6 +12,7 @@ internal sealed class PortfolioConfiguration : IEntityTypeConfiguration<Portfoli
     {
         builder.ToTable("portfolios");
         builder.HasKey(p => p.Id);
+        builder.Property(p => p.Id).ValueGeneratedNever();
         builder.Ignore(p => p.DomainEvents);
 
         builder.Property(p => p.Name).IsRequired().HasMaxLength(128);
@@ -29,14 +29,15 @@ internal sealed class PortfolioConfiguration : IEntityTypeConfiguration<Portfoli
 
     private static void ConfigureStrategy(EntityTypeBuilder<Portfolio> builder)
     {
-        builder.OwnsOne(p => p.Strategy, strategy =>
+        // StrategyConfig is a value object, so map it as an inline complex type
+        // (columns on the portfolios table) rather than an owned entity with its
+        // own identity.
+        builder.ComplexProperty(p => p.Strategy, strategy =>
         {
             strategy.Property(s => s.Type).HasConversion<string>().HasColumnName("Strategy").HasMaxLength(20);
             strategy.Property(s => s.StartingCash).HasColumnName("StartingCash").HasPrecision(18, 2);
             strategy.Property(s => s.MaxPositionFraction).HasColumnName("MaxPositionFraction").HasPrecision(5, 4);
         });
-
-        builder.Navigation(p => p.Strategy).IsRequired();
     }
 
     private static void ConfigureHoldings(EntityTypeBuilder<Portfolio> builder)

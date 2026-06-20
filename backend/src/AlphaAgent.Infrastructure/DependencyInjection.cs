@@ -1,8 +1,10 @@
 using AlphaAgent.Domain.Common;
 using AlphaAgent.Domain.Portfolios;
+using AlphaAgent.Domain.Trading;
 using AlphaAgent.Domain.Users;
 using AlphaAgent.Infrastructure.Persistence;
 using AlphaAgent.Infrastructure.Persistence.Repositories;
+using AlphaAgent.Infrastructure.Prices;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AlphaAgent.Infrastructure;
@@ -15,6 +17,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<AppDbContext>());
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IPortfolioRepository, PortfolioRepository>();
+        services.AddSingleton<IPriceProvider, SeededPriceProvider>();
         return services;
     }
 }

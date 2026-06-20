@@ -10,6 +10,7 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
     {
         builder.ToTable("users");
         builder.HasKey(u => u.Id);
+        builder.Property(u => u.Id).ValueGeneratedNever();
         builder.Ignore(u => u.DomainEvents);
 
         builder.Property(u => u.GoogleSubjectId).IsRequired().HasMaxLength(255);
