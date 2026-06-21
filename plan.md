@@ -30,7 +30,7 @@ AlphaAgent is a portfolio piece bridging enterprise architecture and Series A/B 
 >
 > **GitHub:** projected to issues #1–31 (10 stories + 21 sub-issue tasks) on the [AlphaAgent project board](https://github.com/users/ashkansirous/projects/1).
 
-- [ ] **Slice 0 — Scaffold skeleton (infra exception).** _(#1 · tasks #11–14)_ Run the scaffolding skills in order; expand `/backend` into the six-project solution (Decision 15); root README/CLAUDE.md/AGENTS.md/.gitignore + root `docker-compose.yml` (Postgres+pgvector, Pub/Sub emulator). *Verify:* `dotnet build`; `docker compose up` boots; `/health` responds; frontend dev server hits `/health`.
+- [x] **Slice 0 — Scaffold skeleton (infra exception).** _(#1 · tasks #11–14)_ Run the scaffolding skills in order; expand `/backend` into the six-project solution (Decision 15); root README/CLAUDE.md/AGENTS.md/.gitignore + root `docker-compose.yml` (Postgres+pgvector, Pub/Sub emulator). *Verify:* `dotnet build`; `docker compose up` boots; `/health` responds; frontend dev server hits `/health`.
 - [ ] **Slice 1 — Auth + Portfolio + Treemap (mock prices).** _(#2 · tasks #15–16)_
   - [ ] BE: `User/Portfolio/Holding/StrategyConfig` entities + EF migration; Google OIDC + session cookie; Portfolio/Holding CRUD; seeded/mock price provider.
   - [ ] FE: Google login; portfolio builder (pick tickers, strategy, starting cash); Nivo treemap sized by holding value.
