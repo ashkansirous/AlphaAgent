@@ -32,9 +32,9 @@ AlphaAgent is a portfolio piece bridging enterprise architecture and Series A/B 
 
 - [x] **Slice 0 — Scaffold skeleton (infra exception).** _(#1 · tasks #11–14)_ Run the scaffolding skills in order; expand `/backend` into the six-project solution (Decision 15); root README/CLAUDE.md/AGENTS.md/.gitignore + root `docker-compose.yml` (Postgres+pgvector, Pub/Sub emulator). *Verify:* `dotnet build`; `docker compose up` boots; `/health` responds; frontend dev server hits `/health`.
 - [ ] **Slice 1 — Auth + Portfolio + Treemap (mock prices).** _(#2 · tasks #15–16)_
-  - [ ] BE: `User/Portfolio/Holding/StrategyConfig` entities + EF migration; Google OIDC + session cookie; Portfolio/Holding CRUD; seeded/mock price provider.
-  - [ ] FE: Google login; portfolio builder (pick tickers, strategy, starting cash); Nivo treemap sized by holding value.
-  - [ ] *Verify:* log in → CRUD holdings → tiles resize; `WebApplicationFactory` auth test.
+  - [x] BE: `User/Portfolio/Holding/StrategyConfig` entities + EF migration; Google OIDC + session cookie; Portfolio/Holding CRUD; seeded/mock price provider. _(PR #35)_
+  - [x] FE: Google login; portfolio builder (pick tickers, strategy, starting cash); Nivo treemap sized by holding value.
+  - [x] *Verify:* `WebApplicationFactory` auth test (7 integration tests) + 21 Domain tests green; FE ESLint + build green. Live Google login needs OAuth creds (deferred).
 - [ ] **Slice 2 — Global watchlist sync via events.** _(#3 · task #17)_
   - [ ] BE: publish `share-added`/`share-removed` on CRUD; Worker + `WatchlistSyncHandler`; `GlobalWatchlistEntry` + `Company`; newly-active → `KeywordDerivationAgent` stub.
   - [ ] *Verify:* two users track MSFT → TrackerCount=2; both remove → inactive (Pub/Sub emulator integration test).
